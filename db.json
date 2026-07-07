@@ -1,0 +1,303 @@
+{
+  "shuttles": [
+    {
+      "id": "s1",
+      "type": "morning",
+      "origin": "Raidurg Metro Station",
+      "destination": "Office",
+      "departureTime": "09:30",
+      "capacity": 12,
+      "branch": null
+    },
+    {
+      "id": "s2",
+      "type": "morning",
+      "origin": "Raidurg Metro Station",
+      "destination": "Office",
+      "departureTime": "09:45",
+      "capacity": 12,
+      "branch": null
+    },
+    {
+      "id": "s3",
+      "type": "morning",
+      "origin": "Raidurg Metro Station",
+      "destination": "Office",
+      "departureTime": "10:00",
+      "capacity": 12,
+      "branch": null
+    },
+    {
+      "id": "s4",
+      "type": "morning",
+      "origin": "Raidurg Metro Station",
+      "destination": "Office",
+      "departureTime": "10:15",
+      "capacity": 12,
+      "branch": null
+    },
+    {
+      "id": "s5",
+      "type": "morning",
+      "origin": "Raidurg Metro Station",
+      "destination": "Office",
+      "departureTime": "10:30",
+      "capacity": 12,
+      "branch": null
+    },
+    {
+      "id": "s6",
+      "type": "morning",
+      "origin": "Raidurg Metro Station",
+      "destination": "Office",
+      "departureTime": "10:45",
+      "capacity": 12,
+      "branch": null
+    },
+    {
+      "id": "s7",
+      "type": "morning",
+      "origin": "Raidurg Metro Station",
+      "destination": "Office",
+      "departureTime": "11:00",
+      "capacity": 12,
+      "branch": null
+    },
+    {
+      "id": "s8",
+      "type": "morning",
+      "origin": "Raidurg Metro Station",
+      "destination": "Office",
+      "departureTime": "11:15",
+      "capacity": 12,
+      "branch": null
+    },
+    {
+      "id": "s9",
+      "type": "morning",
+      "origin": "Raidurg Metro Station",
+      "destination": "Office",
+      "departureTime": "11:30",
+      "capacity": 12,
+      "branch": null
+    },
+    {
+      "id": "s10",
+      "type": "evening",
+      "origin": "VAM Towers",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "18:30",
+      "capacity": 12,
+      "branch": "VAM Towers"
+    },
+    {
+      "id": "s11",
+      "type": "evening",
+      "origin": "VAM Towers",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "19:00",
+      "capacity": 12,
+      "branch": "VAM Towers"
+    },
+    {
+      "id": "s12",
+      "type": "evening",
+      "origin": "VAM Towers",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "19:30",
+      "capacity": 12,
+      "branch": "VAM Towers"
+    },
+    {
+      "id": "s13",
+      "type": "evening",
+      "origin": "VAM Towers",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "20:00",
+      "capacity": 12,
+      "branch": "VAM Towers"
+    },
+    {
+      "id": "s14",
+      "type": "evening",
+      "origin": "VAM Towers",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "20:30",
+      "capacity": 12,
+      "branch": "VAM Towers"
+    },
+    {
+      "id": "s15",
+      "type": "evening",
+      "origin": "VAM Towers",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "21:00",
+      "capacity": 12,
+      "branch": "VAM Towers"
+    },
+    {
+      "id": "s16",
+      "type": "evening",
+      "origin": "Mantri",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "18:30",
+      "capacity": 12,
+      "branch": "Mantri"
+    },
+    {
+      "id": "s17",
+      "type": "evening",
+      "origin": "Mantri",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "19:00",
+      "capacity": 12,
+      "branch": "Mantri"
+    },
+    {
+      "id": "s18",
+      "type": "evening",
+      "origin": "Mantri",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "19:30",
+      "capacity": 12,
+      "branch": "Mantri"
+    },
+    {
+      "id": "s19",
+      "type": "evening",
+      "origin": "Mantri",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "20:00",
+      "capacity": 12,
+      "branch": "Mantri"
+    },
+    {
+      "id": "s20",
+      "type": "evening",
+      "origin": "Mantri",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "20:30",
+      "capacity": 12,
+      "branch": "Mantri"
+    },
+    {
+      "id": "s21",
+      "type": "evening",
+      "origin": "Mantri",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "21:00",
+      "capacity": 12,
+      "branch": "Mantri"
+    },
+    {
+      "id": "s22",
+      "type": "evening",
+      "origin": "Palnadu",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "18:30",
+      "capacity": 12,
+      "branch": "Palnadu"
+    },
+    {
+      "id": "s23",
+      "type": "evening",
+      "origin": "Palnadu",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "19:00",
+      "capacity": 12,
+      "branch": "Palnadu"
+    },
+    {
+      "id": "s24",
+      "type": "evening",
+      "origin": "Palnadu",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "19:30",
+      "capacity": 12,
+      "branch": "Palnadu"
+    },
+    {
+      "id": "s25",
+      "type": "evening",
+      "origin": "Palnadu",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "20:00",
+      "capacity": 12,
+      "branch": "Palnadu"
+    },
+    {
+      "id": "s26",
+      "type": "evening",
+      "origin": "Palnadu",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "20:30",
+      "capacity": 12,
+      "branch": "Palnadu"
+    },
+    {
+      "id": "s27",
+      "type": "evening",
+      "origin": "Palnadu",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "21:00",
+      "capacity": 12,
+      "branch": "Palnadu"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "b1",
+      "userId": "u1",
+      "shuttleId": "s1",
+      "status": "confirmed",
+      "bookedAt": "2025-01-15T08:30:00Z",
+      "onboardedAt": null
+    },
+    {
+      "id": "b2",
+      "userId": "u2",
+      "shuttleId": "s10",
+      "status": "onboarded",
+      "bookedAt": "2025-01-15T17:00:00Z",
+      "onboardedAt": "2025-01-15T18:28:00Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "u1",
+      "name": "Sadashiv Bachuwar",
+      "email": "sadashiv.bachuwar@owlsure.com",
+      "role": "employee",
+      "branch": "VAM Towers"
+    },
+
+    {
+      "id": "u2",
+      "name": "Amit Kumar",
+      "email": "amit.kumar@owlsure.com",
+      "role": "driver",
+      "branch": "VAM Towers"
+    },
+    {
+      "id": "u3",
+      "name": "Admin User",
+      "email": "admin@owlsure.com",
+      "role": "admin",
+      "branch": null
+    }
+  ],
+  "branches": [
+    {
+      "id": "br1",
+      "name": "VAM Towers"
+    },
+    {
+      "id": "br2",
+      "name": "Mantri"
+    },
+    {
+      "id": "br3",
+      "name": "Palnadu"
+    }
+  ]
+}
