@@ -1,26 +1,29 @@
 import { useState } from 'react'
+import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import './EmployeeDashboard.scss'
-import PageContainer from '../../components/layout/PageContainer'
 import Sidebar from '../../components/layout/Sidebar'
+import PageContainer from '../../components/layout/PageContainer'
 import Icon from '../../components/common/Icon'
 import { ICONS } from '../../assets/icons/icons'
 import { useAuth } from '../../contexts/AuthContext'
-import HomePage from './HomePage'
-import BookingsPage from './BookingsPage'
-import SettingsPage from './SettingsPage'
 
-const PAGES = { HOME: 'home', BOOKINGS: 'bookings', SETTINGS: 'settings' }
+const NAV_ITEMS = [
+  { label: 'Home', path: '/', icon: ICONS.HOME },
+  { label: 'Bookings', path: '/bookings', icon: ICONS.BOARDING_PASS },
+  { label: 'Settings', path: '/settings', icon: ICONS.SETTINGS },
+]
 
 function EmployeeDashboard() {
   const { user, logout } = useAuth()
-  const [activePage, setActivePage] = useState(PAGES.HOME)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
+  const location = useLocation()
+  const navigate = useNavigate()
 
-  const navItems = [
-    { label: 'Home', path: PAGES.HOME, icon: <Icon name={ICONS.HOME} size="sm" />, active: activePage === PAGES.HOME },
-    { label: 'Bookings', path: PAGES.BOOKINGS, icon: <Icon name={ICONS.BOARDING_PASS} size="sm" />, active: activePage === PAGES.BOOKINGS },
-    { label: 'Settings', path: PAGES.SETTINGS, icon: <Icon name={ICONS.SETTINGS} size="sm" />, active: activePage === PAGES.SETTINGS },
-  ]
+  const navItems = NAV_ITEMS.map((item) => ({
+    ...item,
+    icon: <Icon name={item.icon} size="sm" />,
+    active: location.pathname === item.path,
+  }))
 
   return (
     <div className="employee-dashboard__layout">
@@ -28,14 +31,12 @@ function EmployeeDashboard() {
         navItems={navItems}
         collapsed={sidebarCollapsed}
         onCollapse={() => setSidebarCollapsed((prev) => !prev)}
-        onNavigate={setActivePage}
+        onNavigate={(path) => navigate(path)}
         user={user}
         onLogout={logout}
       />
       <PageContainer>
-        {activePage === PAGES.HOME && <HomePage />}
-        {activePage === PAGES.BOOKINGS && <BookingsPage />}
-        {activePage === PAGES.SETTINGS && <SettingsPage />}
+        <Outlet />
       </PageContainer>
     </div>
   )

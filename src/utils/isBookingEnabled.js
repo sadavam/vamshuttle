@@ -4,5 +4,5 @@ export function isBookingEnabled(departureTime) {
   const departureMinutes = hours * 60 + minutes
   const currentMinutes = now.getHours() * 60 + now.getMinutes()
   const diff = departureMinutes - currentMinutes
-  return diff > 0 && diff <= 60
+  return diff > 0 && diff <= 30
 }
