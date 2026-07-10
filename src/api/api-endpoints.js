@@ -20,4 +20,13 @@ export const API_ENDPOINTS = {
   // Branches
   BRANCHES: '/branches',
   BRANCH_BY_ID: (id) => `/branches/${id}`,
+
+  // Driver Trips
+  DRIVER_TRIPS: '/driverTrips',
+  DRIVER_TRIPS_BY_DRIVER: (driverId) => `/driverTrips?driverId=${driverId}`,
+
+  // Notifications
+  NOTIFICATIONS: '/notifications',
+  NOTIFICATIONS_BY_USER: (userId) => `/notifications?userId=${userId}&_sort=createdAt&_order=desc`,
+  NOTIFICATION_BY_ID: (id) => `/notifications/${id}`,
 }

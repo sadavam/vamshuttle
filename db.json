@@ -260,6 +260,65 @@
       "status": "onboarded",
       "bookedAt": "2025-01-15T17:00:00Z",
       "onboardedAt": "2025-01-15T18:28:00Z"
+    },
+    {
+      "userId": "u1",
+      "shuttleId": "s10",
+      "status": "onboarded",
+      "otp": "9875",
+      "bookedAt": "2026-07-09T11:49:43.958Z",
+      "onboardedAt": "2026-07-09T12:59:35.785Z",
+      "shuttle": {
+        "id": "s10",
+        "type": "evening",
+        "origin": "VAM Towers",
+        "destination": "Raidurg Metro Station",
+        "departureTime": "18:30",
+        "capacity": 12,
+        "branch": "VAM Towers",
+        "_minutesFromNow": 71
+      },
+      "id": "BvTUEtUFpA8"
+    },
+    {
+      "userId": "u3",
+      "shuttleId": "s10",
+      "status": "onboarded",
+      "otp": "4086",
+      "bookedAt": "2026-07-09T12:18:23.044Z",
+      "onboardedAt": "2026-07-09T13:01:16.677Z",
+      "shuttle": {
+        "id": "s10",
+        "type": "evening",
+        "origin": "VAM Towers",
+        "destination": "Raidurg Metro Station",
+        "departureTime": "18:30",
+        "capacity": 12,
+        "branch": "VAM Towers",
+        "availableSeats": 11,
+        "_minutesFromNow": 43
+      },
+      "id": "86PoCdBb-ik"
+    },
+    {
+      "userId": "u1",
+      "shuttleId": "s11",
+      "status": "onboarded",
+      "otp": "6664",
+      "bookedAt": "2026-07-09T13:17:25.283Z",
+      "onboardedAt": "2026-07-09T13:17:58.831Z",
+      "shuttle": {
+        "id": "s11",
+        "type": "evening",
+        "origin": "VAM Towers",
+        "destination": "Raidurg Metro Station",
+        "departureTime": "19:00",
+        "capacity": 12,
+        "branch": "VAM Towers",
+        "availableSeats": 12,
+        "_minutesFromNow": 20
+      },
+      "id": "t88qD1lvUT0"
     }
   ],
   "users": [
@@ -270,7 +329,6 @@
       "role": "employee",
       "branch": "VAM Towers"
     },
-
     {
       "id": "u2",
       "name": "Amit Kumar",
@@ -284,6 +342,59 @@
       "email": "admin@owlsure.com",
       "role": "admin",
       "branch": null
+    },
+    {
+      "id": "u3",
+      "name": "Kesav",
+      "email": "kesav@owlsure.com",
+      "role": "employee",
+      "branch": "VAM Towers"
+    }
+  ],
+  "driverTrips": [
+    {
+      "id": "dt1",
+      "driverId": "u2",
+      "shuttleId": "s1",
+      "type": "morning",
+      "origin": "Raidurg Metro Station",
+      "destination": "Office",
+      "departureTime": "06:30",
+      "capacity": 12,
+      "branch": null
+    },
+    {
+      "id": "dt2",
+      "driverId": "u2",
+      "shuttleId": "s2",
+      "type": "morning",
+      "origin": "Raidurg Metro Station",
+      "destination": "Office",
+      "departureTime": "08:00",
+      "capacity": 12,
+      "branch": null
+    },
+    {
+      "id": "dt3",
+      "driverId": "u2",
+      "shuttleId": "s10",
+      "type": "evening",
+      "origin": "VAM Towers",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "18:30",
+      "capacity": 12,
+      "branch": "VAM Towers"
+    },
+    {
+      "id": "dt4",
+      "driverId": "u2",
+      "shuttleId": "s11",
+      "type": "evening",
+      "origin": "VAM Towers",
+      "destination": "Raidurg Metro Station",
+      "departureTime": "19:00",
+      "capacity": 12,
+      "branch": "VAM Towers"
     }
   ],
   "branches": [
@@ -299,5 +410,26 @@
       "id": "br3",
       "name": "Palnadu"
     }
-  ]
+  ],
+  "notifications": [
+    {
+      "id": "n1",
+      "userId": "u1",
+      "type": "boarding_confirmed",
+      "title": "Boarding Confirmed",
+      "message": "You have been successfully boarded on the 18:30 shuttle from VAM Towers.",
+      "read": true,
+      "createdAt": "2026-07-09T12:59:35.785Z"
+    },
+    {
+      "id": "n2",
+      "userId": "u2",
+      "type": "trip_assigned",
+      "title": "New Trip Assigned",
+      "message": "You have been assigned a new evening trip at 19:00 from VAM Towers.",
+      "read": false,
+      "createdAt": "2026-07-09T10:00:00.000Z"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

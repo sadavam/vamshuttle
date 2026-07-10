@@ -902,16 +902,21 @@
 
 // ── Toast ─────────────────────────────────────────────────────────────────────
 .sb-toast {
+  position: fixed;
+  top: var(--space-6);
+  right: var(--space-6);
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-xl);
   font-size: var(--font-size-sm);
   min-width: 18rem;
   max-width: 26rem;
+  animation: sb-toast-in var(--duration-slow) var(--ease-out);
 
   &--info    { background-color: var(--color-info-light);    color: var(--color-info); }
   &--success { background-color: var(--color-success-light); color: var(--color-success); }
@@ -938,7 +943,16 @@
   }
 }
 
-// ── Badge ─────────────────────────────────────────────────────────────────────
+@keyframes sb-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+} ─────────────────────────────────────────────────────────────────────
 .sb-badge {
   display: inline-flex;
   align-items: center;

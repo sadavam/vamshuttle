@@ -9,7 +9,7 @@ export const authService = {
     }
 
     const response = await apiClient.get(API_ENDPOINTS.USERS, {
-      params: { email, role: 'employee' },
+      params: { email },
     })
 
     const users = response.data
@@ -17,7 +17,12 @@ export const authService = {
       throw new Error('User not found')
     }
 
-    return users[0]
+    const user = users[0]
+    if (user.role !== 'employee' && user.role !== 'driver') {
+      throw new Error('Access denied')
+    }
+
+    return user
   },
 
   logout: () => {

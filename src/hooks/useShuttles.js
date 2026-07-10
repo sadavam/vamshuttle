@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react'
 import { shuttleService } from '../services/shuttleService'
+import { bookingService } from '../services/bookingService'
 
 function useShuttles() {
   const [shuttles, setShuttles] = useState([])
@@ -10,8 +11,23 @@ function useShuttles() {
     setLoading(true)
     setError(null)
     try {
-      const response = await shuttleService.getAll()
-      setShuttles(response.data)
+      const [shuttleRes, bookingRes] = await Promise.all([
+        shuttleService.getAll(),
+        bookingService.getAll(),
+      ])
+      const today = new Date().toISOString().split('T')[0]
+      const todayBookings = bookingRes.data.filter(
+        (b) => b.status === 'confirmed' && b.bookedAt?.startsWith(today)
+      )
+      const countByShuttle = todayBookings.reduce((acc, b) => {
+        acc[b.shuttleId] = (acc[b.shuttleId] || 0) + 1
+        return acc
+      }, {})
+      const enriched = shuttleRes.data.map((s) => ({
+        ...s,
+        availableSeats: s.capacity - (countByShuttle[s.id] || 0),
+      }))
+      setShuttles(enriched)
     } catch (err) {
       setError(err.message || 'Failed to fetch shuttles')
     } finally {
