@@ -42,11 +42,13 @@ function NotificationPanel() {
   const iconMap = {
     boarding_confirmed: ICONS.CHECK_CIRCLE,
     trip_assigned: ICONS.ROUTE,
+    trip_completed: ICONS.DIRECTIONS_BUS,
   }
 
   const colorMap = {
     boarding_confirmed: 'success',
     trip_assigned: 'primary',
+    trip_completed: 'success',
   }
 
   return (

@@ -27,6 +27,6 @@ export const API_ENDPOINTS = {
 
   // Notifications
   NOTIFICATIONS: '/notifications',
-  NOTIFICATIONS_BY_USER: (userId) => `/notifications?userId=${userId}&_sort=createdAt&_order=desc`,
+  NOTIFICATIONS_BY_USER: (userId) => `/notifications?userId=${userId}&_sort=-createdAt`,
   NOTIFICATION_BY_ID: (id) => `/notifications/${id}`,
 }

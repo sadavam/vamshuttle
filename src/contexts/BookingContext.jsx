@@ -15,18 +15,40 @@ function BookingProvider({ children }) {
 
   useEffect(() => {
     if (!user) return
-    bookingService.getAll()
-      .then((res) => {
-        const today = new Date().toISOString().split('T')[0]
-        const existing = res.data.find(
-          (b) => b.userId === user.id && b.status === 'confirmed' && b.bookedAt?.startsWith(today)
-        )
-        if (existing) setActiveBooking(existing)
-      })
-      .catch(() => {})
+
+    function checkActiveBooking() {
+      bookingService.getAll()
+        .then((res) => {
+          const today = new Date().toISOString().split('T')[0]
+          const existing = res.data.find(
+            (b) => b.userId === user.id && (b.status === 'confirmed' || b.status === 'onboarded') && b.bookedAt?.startsWith(today)
+          )
+          setActiveBooking(existing || null)
+        })
+        .catch(() => {})
+    }
+
+    checkActiveBooking()
+    const interval = setInterval(checkActiveBooking, 5000)
+    return () => clearInterval(interval)
   }, [user])
 
   const bookShuttle = useCallback(async (shuttle, onSuccess) => {
+    if (activeBooking) {
+      setToast({ message: 'You already have a booking for today.', variant: 'danger' })
+      return null
+    }
+    const today = new Date().toISOString().split('T')[0]
+    const res = await bookingService.getAll()
+    const existing = res.data.find(
+      (b) => b.userId === user.id && (b.status === 'confirmed' || b.status === 'onboarded') && b.bookedAt?.startsWith(today)
+    )
+    if (existing) {
+      setActiveBooking(existing)
+      setToast({ message: 'You already have a booking for today.', variant: 'danger' })
+      return null
+    }
+
     const otp = generateOTP()
     const bookingData = {
       userId: user.id,
@@ -37,12 +59,12 @@ function BookingProvider({ children }) {
       onboardedAt: null,
       shuttle,
     }
-    const res = await bookingService.create(bookingData)
-    setActiveBooking(res.data)
+    const createRes = await bookingService.create(bookingData)
+    setActiveBooking(createRes.data)
     setToast({ message: 'Your booking is confirmed successfully!', variant: 'success' })
     onSuccess?.()
-    return res.data
-  }, [user])
+    return createRes.data
+  }, [user, activeBooking])
 
   const clearToast = useCallback(() => setToast(null), [])
 

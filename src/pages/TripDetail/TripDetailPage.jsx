@@ -24,6 +24,8 @@ function TripDetailPage() {
   const [otpErrors, setOtpErrors] = useState({})
   const [toast, setToast] = useState(null)
   const [tripStarted, setTripStarted] = useState(false)
+  const [tripCompleted, setTripCompleted] = useState(false)
+  const [completing, setCompleting] = useState(false)
 
   const fetchData = useCallback(async () => {
     try {
@@ -40,7 +42,7 @@ function TripDetailPage() {
         const tripBookings = bookingsRes.data.filter(
           (b) => b.shuttleId === currentTrip.shuttleId &&
             b.bookedAt?.startsWith(today) &&
-            (b.status === 'confirmed' || b.status === 'onboarded')
+            (b.status === 'confirmed' || b.status === 'onboarded' || b.status === 'completed')
         )
         const usersMap = Object.fromEntries(usersRes.data.map((u) => [u.id, u]))
         const enriched = tripBookings.map((b) => ({
@@ -124,6 +126,45 @@ function TripDetailPage() {
     setToast({ message: 'Trip started successfully!', variant: 'success' })
   }
 
+  async function handleCompleteTrip() {
+    setCompleting(true)
+    try {
+      await Promise.all(
+        passengers
+          .filter((p) => p.status === 'onboarded')
+          .map((p) =>
+            apiClient.patch(`/bookings/${p.id}`, {
+              status: 'completed',
+              completedAt: new Date().toISOString(),
+            })
+          )
+      )
+      setPassengers((prev) => prev.map((p) =>
+        p.status === 'onboarded' ? { ...p, status: 'completed' } : p
+      ))
+      setTripCompleted(true)
+      setToast({ message: 'Trip completed successfully!', variant: 'success' })
+
+      // Notify each onboarded passenger
+      await Promise.all(
+        passengers
+          .filter((p) => p.status === 'onboarded')
+          .map((p) =>
+            addNotification({
+              userId: p.userId,
+              type: 'trip_completed',
+              title: 'Trip Completed',
+              message: `Your trip on the ${trip.departureTime} shuttle from ${trip.origin} is complete. Have a safe journey!`,
+            })
+          )
+      )
+    } catch {
+      setToast({ message: 'Failed to complete trip. Try again.', variant: 'danger' })
+    } finally {
+      setCompleting(false)
+    }
+  }
+
   if (loading) return <Loader label="Loading trip details..." />
 
   if (!trip) {
@@ -165,7 +206,8 @@ function TripDetailPage() {
             label={trip.type === 'morning' ? 'Morning' : 'Evening'}
             variant={trip.type === 'morning' ? 'success' : 'warning'}
           />
-          {tripStarted && <Badge label="Trip Started" variant="info" />}
+          {tripStarted && !tripCompleted && <Badge label="Trip Started" variant="info" />}
+          {tripCompleted && <Badge label="Trip Completed" variant="success" />}
         </div>
       </div>
 
@@ -185,7 +227,7 @@ function TripDetailPage() {
             {passengers.map((passenger) => (
               <li
                 key={passenger.id}
-                className={`passenger-card${passenger.status === 'onboarded' ? ' passenger-card--onboarded' : ''}`}
+                className={`passenger-card${passenger.status === 'onboarded' ? ' passenger-card--onboarded' : ''}${passenger.status === 'completed' ? ' passenger-card--completed' : ''}`}
               >
                 <div className="passenger-card__info">
                   <div className="passenger-card__avatar">
@@ -197,10 +239,10 @@ function TripDetailPage() {
                   </div>
                 </div>
 
-                {passenger.status === 'onboarded' ? (
+                {(passenger.status === 'onboarded' || passenger.status === 'completed') ? (
                   <div className="passenger-card__status">
-                    <Icon name={ICONS.CHECK_CIRCLE} variant="filled" color="success" />
-                    <span>Boarded</span>
+                    <Icon name={ICONS.CHECK_CIRCLE} variant="filled" color={passenger.status === 'completed' ? 'secondary' : 'success'} />
+                    <span>{passenger.status === 'completed' ? 'Completed' : 'Boarded'}</span>
                   </div>
                 ) : (
                   <div className="passenger-card__otp-form">
@@ -235,16 +277,34 @@ function TripDetailPage() {
         )}
       </section>
 
-      {/* Start Trip */}
+      {/* Trip Actions */}
       <div className="trip-detail__actions">
-        <Button
-          label={tripStarted ? 'Trip In Progress' : 'Start Trip'}
-          variant="primary"
-          size="lg"
-          disabled={!canStartTrip}
-          icon={<Icon name={ICONS.ROUTE} size="sm" />}
-          onClick={handleStartTrip}
-        />
+        {!tripCompleted && (
+          <Button
+            label={tripStarted ? 'Trip In Progress' : 'Start Trip'}
+            variant="primary"
+            size="lg"
+            disabled={!canStartTrip}
+            icon={<Icon name={ICONS.ROUTE} size="sm" />}
+            onClick={handleStartTrip}
+          />
+        )}
+        {tripStarted && !tripCompleted && (
+          <Button
+            label="Complete Trip"
+            variant="success"
+            size="lg"
+            loading={completing}
+            icon={<Icon name={ICONS.CHECK_CIRCLE} size="sm" />}
+            onClick={handleCompleteTrip}
+          />
+        )}
+        {tripCompleted && (
+          <div className="trip-detail__completed">
+            <Icon name={ICONS.CHECK_CIRCLE} variant="filled" color="success" size="lg" />
+            <span>Trip Completed</span>
+          </div>
+        )}
         {!canStartTrip && !tripStarted && passengers.length > 0 && (
           <p className="trip-detail__hint">
             <Icon name={ICONS.INFO} size="sm" color="secondary" />

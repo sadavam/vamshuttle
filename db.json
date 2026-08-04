@@ -319,6 +319,106 @@
         "_minutesFromNow": 20
       },
       "id": "t88qD1lvUT0"
+    },
+    {
+      "userId": "u1",
+      "shuttleId": "s10",
+      "status": "onboarded",
+      "otp": "9868",
+      "bookedAt": "2026-07-16T11:38:45.786Z",
+      "onboardedAt": "2026-07-16T11:39:08.353Z",
+      "shuttle": {
+        "id": "s10",
+        "type": "evening",
+        "origin": "VAM Towers",
+        "destination": "Raidurg Metro Station",
+        "departureTime": "18:30",
+        "capacity": 12,
+        "branch": "VAM Towers",
+        "availableSeats": 12,
+        "_minutesFromNow": 82
+      },
+      "id": "FJm7qlCt3Oc"
+    },
+    {
+      "userId": "u1",
+      "shuttleId": "s10",
+      "status": "onboarded",
+      "otp": "3560",
+      "bookedAt": "2026-07-16T11:39:52.201Z",
+      "onboardedAt": "2026-07-16T11:40:22.122Z",
+      "shuttle": {
+        "id": "s10",
+        "type": "evening",
+        "origin": "VAM Towers",
+        "destination": "Raidurg Metro Station",
+        "departureTime": "18:30",
+        "capacity": 12,
+        "branch": "VAM Towers",
+        "availableSeats": 12,
+        "_minutesFromNow": 81
+      },
+      "id": "IfEgjY-U0oQ"
+    },
+    {
+      "userId": "u1",
+      "shuttleId": "s10",
+      "status": "onboarded",
+      "otp": "9441",
+      "bookedAt": "2026-07-16T11:57:19.730Z",
+      "onboardedAt": "2026-07-16T11:57:44.754Z",
+      "shuttle": {
+        "id": "s10",
+        "type": "evening",
+        "origin": "VAM Towers",
+        "destination": "Raidurg Metro Station",
+        "departureTime": "18:30",
+        "capacity": 12,
+        "branch": "VAM Towers",
+        "availableSeats": 12,
+        "_minutesFromNow": 63
+      },
+      "id": "cUEkVUR3hL8"
+    },
+    {
+      "userId": "u1",
+      "shuttleId": "s10",
+      "status": "confirmed",
+      "otp": "4346",
+      "bookedAt": "2026-07-16T11:58:28.874Z",
+      "onboardedAt": null,
+      "shuttle": {
+        "id": "s10",
+        "type": "evening",
+        "origin": "VAM Towers",
+        "destination": "Raidurg Metro Station",
+        "departureTime": "18:30",
+        "capacity": 12,
+        "branch": "VAM Towers",
+        "availableSeats": 12,
+        "_minutesFromNow": 62
+      },
+      "id": "DXnnh84WVyU"
+    },
+    {
+      "userId": "u3",
+      "shuttleId": "s10",
+      "status": "onboarded",
+      "otp": "1287",
+      "bookedAt": "2026-07-16T12:48:57.118Z",
+      "onboardedAt": "2026-07-16T12:49:24.720Z",
+      "shuttle": {
+        "id": "s10",
+        "type": "evening",
+        "origin": "VAM Towers",
+        "destination": "Raidurg Metro Station",
+        "departureTime": "18:30",
+        "capacity": 12,
+        "branch": "VAM Towers",
+        "availableSeats": 11,
+        "_minutesFromNow": 12
+      },
+      "id": "RB9FKt3R4go"
     }
   ],
   "users": [
@@ -429,6 +529,60 @@
       "message": "You have been assigned a new evening trip at 19:00 from VAM Towers.",
       "read": false,
       "createdAt": "2026-07-09T10:00:00.000Z"
+    },
+    {
+      "userId": "u1",
+      "type": "boarding_confirmed",
+      "title": "Boarding Confirmed",
+      "message": "You have been successfully boarded on the 18:30 shuttle from VAM Towers.",
+      "read": true,
+      "createdAt": "2026-07-16T11:39:08.369Z",
+      "id": "pk7h-z3DPX0"
+    },
+    {
+      "userId": "u1",
+      "type": "boarding_confirmed",
+      "title": "Boarding Confirmed",
+      "message": "You have been successfully boarded on the 18:30 shuttle from VAM Towers.",
+      "read": true,
+      "createdAt": "2026-07-16T11:40:22.136Z",
+      "id": "YDcrpElWks8"
+    },
+    {
+      "userId": "u1",
+      "type": "boarding_confirmed",
+      "title": "Boarding Confirmed",
+      "message": "You have been successfully boarded on the 18:30 shuttle from VAM Towers.",
+      "read": true,
+      "createdAt": "2026-07-16T11:57:44.769Z",
+      "id": "p6rlw5GQ3Ng"
+    },
+    {
+      "userId": "u3",
+      "type": "boarding_confirmed",
+      "title": "Boarding Confirmed",
+      "message": "You have been successfully boarded on the 18:30 shuttle from VAM Towers.",
+      "read": false,
+      "createdAt": "2026-07-16T12:18:32.840Z",
+      "id": "YYNLg3gmx_E"
+    },
+    {
+      "userId": "u1",
+      "type": "boarding_confirmed",
+      "title": "Test Notification",
+      "message": "Test message from curl",
+      "read": true,
+      "createdAt": "2026-07-16T12:30:00.000Z",
+      "id": "1fvK_X-dsuk"
+    },
+    {
+      "userId": "u3",
+      "type": "boarding_confirmed",
+      "title": "Boarding Confirmed",
+      "message": "You have been successfully boarded on the 18:30 shuttle from VAM Towers.",
+      "read": false,
+      "createdAt": "2026-07-16T12:49:24.736Z",
+      "id": "AyapZheb4uY"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

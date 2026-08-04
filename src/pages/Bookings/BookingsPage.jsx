@@ -266,14 +266,18 @@ function BookingsPage() {
               {pastBookings.map((b) => (
                 <li key={b.id} className="booking-item">
                   <Icon name={ICONS.BOARDING_PASS} color="secondary" />
-                  <span className="booking-item__shuttle">Shuttle {b.shuttleId}</span>
+                  <span className="booking-item__shuttle">
+                    {b.shuttle ? `${b.shuttle.origin} → ${b.shuttle.destination}` : `Shuttle ${b.shuttleId}`}
+                  </span>
                   <Badge
                     label={b.status}
                     variant={b.status === 'confirmed' ? 'success' : b.status === 'onboarded' ? 'info' : 'neutral'}
                     size="sm"
                   />
                   <span className="booking-item__date">
-                    {new Date(b.bookedAt).toLocaleDateString()}
+                    {new Date(b.bookedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                    {' • '}
+                    {b.shuttle?.departureTime || new Date(b.bookedAt).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true })}
                   </span>
                 </li>
               ))}

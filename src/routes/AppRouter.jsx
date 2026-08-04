@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
 import Login from '../pages/Login'
 import Dashboard from '../pages/Dashboard'
@@ -12,7 +12,7 @@ import TripDetailPage from '../pages/TripDetail'
 function ProtectedRoute({ children }) {
   const { isAuthenticated } = useAuth()
   if (!isAuthenticated) return <Navigate to="/login" replace />
-  return children
+  return children || <Outlet />
 }
 
 function GuestRoute({ children }) {
@@ -36,23 +36,18 @@ function AppRouter() {
         <Route path="/login" element={<GuestRoute><Login /></GuestRoute>} />
         <Route path="/" element={<ProtectedRoute><RoleRedirect /></ProtectedRoute>} />
 
-        {/* Employee routes */}
-        <Route path="/home" element={<ProtectedRoute><Dashboard /></ProtectedRoute>}>
-          <Route index element={<HomePage />} />
-        </Route>
-        <Route path="/bookings" element={<ProtectedRoute><Dashboard /></ProtectedRoute>}>
-          <Route index element={<BookingsPage />} />
-        </Route>
-        <Route path="/settings" element={<ProtectedRoute><Dashboard /></ProtectedRoute>}>
-          <Route index element={<SettingsPage />} />
-        </Route>
+        {/* All dashboard routes share a single Dashboard instance */}
+        <Route element={<ProtectedRoute><Dashboard /></ProtectedRoute>}>
+          {/* Employee routes */}
+          <Route path="/home" element={<HomePage />} />
+          <Route path="/bookings" element={<BookingsPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
 
-        {/* Driver routes */}
-        <Route path="/driver" element={<ProtectedRoute><Dashboard /></ProtectedRoute>}>
-          <Route index element={<DriverHomePage />} />
-          <Route path="trips" element={<DriverTripsPage />} />
-          <Route path="trips/:tripId" element={<TripDetailPage />} />
-          <Route path="settings" element={<SettingsPage />} />
+          {/* Driver routes */}
+          <Route path="/driver" element={<DriverHomePage />} />
+          <Route path="/driver/trips" element={<DriverTripsPage />} />
+          <Route path="/driver/trips/:tripId" element={<TripDetailPage />} />
+          <Route path="/driver/settings" element={<SettingsPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

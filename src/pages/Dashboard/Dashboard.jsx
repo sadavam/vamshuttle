@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import './Dashboard.scss'
 import Sidebar from '../../components/layout/Sidebar'
@@ -9,7 +9,37 @@ import NotificationPanel from '../../components/common/NotificationPanel'
 import { ICONS } from '../../assets/icons/icons'
 import { useAuth } from '../../contexts/AuthContext'
 import BookingProvider, { useBooking } from '../../contexts/BookingContext'
-import NotificationProvider from '../../contexts/NotificationContext'
+import NotificationProvider, { useNotifications } from '../../contexts/NotificationContext'
+
+function LiveClock() {
+  const [now, setNow] = useState(new Date())
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const dateStr = now.toLocaleDateString('en-IN', {
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  })
+  const timeStr = now.toLocaleTimeString('en-IN', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true,
+  })
+
+  return (
+    <div className="live-clock">
+      <Icon name={ICONS.SCHEDULE} size="sm" color="secondary" />
+      <span className="live-clock__date">{dateStr}</span>
+      <span className="live-clock__time">{timeStr}</span>
+    </div>
+  )
+}
 
 const NAV_CONFIG = {
   employee: [
@@ -27,6 +57,7 @@ const NAV_CONFIG = {
 function DashboardContent() {
   const { user, logout } = useAuth()
   const booking = useBooking()
+  const { toast: notifToast, clearToast: clearNotifToast } = useNotifications()
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
@@ -35,7 +66,9 @@ function DashboardContent() {
   const navItems = (NAV_CONFIG[role] || NAV_CONFIG.employee).map((item) => ({
     ...item,
     icon: <Icon name={item.icon} size="sm" />,
-    active: location.pathname === item.path,
+    active: item.path === '/driver'
+      ? location.pathname === '/driver'
+      : location.pathname.startsWith(item.path),
   }))
 
   return (
@@ -50,12 +83,16 @@ function DashboardContent() {
       />
       <PageContainer>
         <div className="dashboard__topbar">
+          <LiveClock />
           <NotificationPanel />
         </div>
         <Outlet />
       </PageContainer>
       {booking?.toast && (
         <Toast message={booking.toast.message} variant={booking.toast.variant} onClose={booking.clearToast} />
+      )}
+      {notifToast && (
+        <Toast message={notifToast.message} variant={notifToast.variant} onClose={clearNotifToast} />
       )}
     </div>
   )

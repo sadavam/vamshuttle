@@ -40,6 +40,8 @@ function DriverTripsPage() {
     [bookings, today]
   )
 
+  const todayFormatted = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+
   const { upcomingTrips, pastTrips } = useMemo(() => {
     const now = new Date()
     const nowMinutes = now.getHours() * 60 + now.getMinutes()
@@ -64,6 +66,13 @@ function DriverTripsPage() {
 
   function getOnboardedCount(shuttleId) {
     return todayBookings.filter((b) => b.shuttleId === shuttleId && b.status === 'onboarded').length
+  }
+
+  function isTripCompleted(shuttleId) {
+    const tripBookings = todayBookings.filter(
+      (b) => b.shuttleId === shuttleId && (b.status === 'onboarded' || b.status === 'completed')
+    )
+    return tripBookings.length > 0 && tripBookings.every((b) => b.status === 'completed')
   }
 
   if (loading) return <Loader label="Loading trips..." />
@@ -114,7 +123,7 @@ function DriverTripsPage() {
                 </div>
                 <div className="trip-card__time">
                   <Icon name={ICONS.SCHEDULE} size="sm" />
-                  <span>{trip.departureTime}</span>
+                  <span>{todayFormatted} • {trip.departureTime}</span>
                 </div>
                 <div className="trip-card__seats">
                   <Icon name={ICONS.EVENT_SEAT} size="sm" />
@@ -129,6 +138,9 @@ function DriverTripsPage() {
                   variant="info"
                   size="sm"
                 />
+                {isTripCompleted(trip.shuttleId) && (
+                  <Badge label="Completed" variant="success" size="sm" />
+                )}
                 <Badge
                   label={trip.type === 'morning' ? 'Morning' : 'Evening'}
                   variant={trip.type === 'morning' ? 'success' : 'warning'}
