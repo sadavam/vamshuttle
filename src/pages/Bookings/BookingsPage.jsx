@@ -11,6 +11,7 @@ import useShuttles from '../../hooks/useShuttles'
 import { bookingService } from '../../services/bookingService'
 import { isBookingEnabled } from '../../utils/isBookingEnabled'
 import { useBooking } from '../../contexts/BookingContext'
+import { useSettings } from '../../contexts/SettingsContext'
 
 const TABS = [
   { key: 'current', label: 'Upcoming Bookings' },

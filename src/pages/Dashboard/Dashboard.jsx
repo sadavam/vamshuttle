@@ -6,10 +6,12 @@ import PageContainer from '../../components/layout/PageContainer'
 import Icon from '../../components/common/Icon'
 import Toast from '../../components/common/Toast'
 import NotificationPanel from '../../components/common/NotificationPanel'
+import ChatWidget from '../../components/chat/ChatWidget'
 import { ICONS } from '../../assets/icons/icons'
 import { useAuth } from '../../contexts/AuthContext'
 import BookingProvider, { useBooking } from '../../contexts/BookingContext'
 import NotificationProvider, { useNotifications } from '../../contexts/NotificationContext'
+import SettingsProvider from '../../contexts/SettingsContext'
 
 function LiveClock() {
   const [now, setNow] = useState(new Date())
@@ -88,6 +90,7 @@ function DashboardContent() {
         </div>
         <Outlet />
       </PageContainer>
+      {role === 'employee' && <ChatWidget />}
       {booking?.toast && (
         <Toast message={booking.toast.message} variant={booking.toast.variant} onClose={booking.clearToast} />
       )}
@@ -103,9 +106,11 @@ function Dashboard() {
   const role = user?.role || 'employee'
 
   const content = role === 'employee' ? (
-    <BookingProvider>
-      <DashboardContent />
-    </BookingProvider>
+    <SettingsProvider>
+      <BookingProvider>
+        <DashboardContent />
+      </BookingProvider>
+    </SettingsProvider>
   ) : (
     <DashboardContent />
   )

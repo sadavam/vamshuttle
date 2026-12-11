@@ -12,11 +12,13 @@ import { getUpcomingShuttles } from '../../utils/getUpcomingShuttles'
 import { isBookingEnabled } from '../../utils/isBookingEnabled'
 import { useBooking } from '../../contexts/BookingContext'
 import { useAuth } from '../../contexts/AuthContext'
+import { useSettings } from '../../contexts/SettingsContext'
 
 function HomePage() {
   const { shuttles, loading, error, refetch } = useShuttles()
   const { activeBooking, bookShuttle } = useBooking()
   const { user } = useAuth()
+  const { defaultBranch } = useSettings()
   const [confirmShuttle, setConfirmShuttle] = useState(null)
   const [booking, setBooking] = useState(false)
 
@@ -26,7 +28,7 @@ function HomePage() {
     eveningShuttles: shuttles.filter((s) => s.type === 'evening').length,
   }), [shuttles])
 
-  const upcoming = useMemo(() => getUpcomingShuttles(shuttles, 3, user?.branch), [shuttles, user?.branch])
+  const upcoming = useMemo(() => getUpcomingShuttles(shuttles, 3, defaultBranch), [shuttles, defaultBranch])
 
   async function handleConfirmBook() {
     if (!confirmShuttle) return

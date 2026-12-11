@@ -4,12 +4,13 @@ import Icon from '../../components/common/Icon'
 import Button from '../../components/common/Button'
 import { ICONS } from '../../assets/icons/icons'
 import { BRANCHES } from '../../constants/branches'
+import { useSettings } from '../../contexts/SettingsContext'
 
 const BRANCH_OPTIONS = Object.values(BRANCHES)
 
 function SettingsPage() {
   const [notifications, setNotifications] = useState(true)
-  const [defaultBranch, setDefaultBranch] = useState(BRANCHES.VAM_TOWERS)
+  const { defaultBranch, setDefaultBranch } = useSettings()
 
   return (
     <div className="settings-page">

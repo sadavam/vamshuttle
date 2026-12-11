@@ -62,6 +62,11 @@ export const ICONS = {
   NOTIFICATIONS:  'notifications',
   NOTIFICATIONS_OFF: 'notifications_off',
 
+  // Chat
+  CHAT:           'chat',
+  SEND:           'send',
+  SMART_TOY:      'smart_toy',
+
   // Misc
   VISIBILITY:     'visibility',
   VISIBILITY_OFF: 'visibility_off',
